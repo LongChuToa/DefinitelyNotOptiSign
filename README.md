@@ -146,7 +146,7 @@ docker run --rm --env-file .env -v "$(pwd)/artifacts:/app/artifacts" optisigns-d
 - **Schedule:** Runs once per day at `02:00 UTC` (`0 2 * * *`).
 - **Stateless Delta Mechanism:** Each uploaded document in the Gemini File Search Store carries `custom_metadata` (`article_id`, `sha256`, `updated_at`). Because state lives directly in the File Search Store, ephemeral cloud containers detect `added`, `updated`, and `skipped` articles accurately across daily runs without requiring persistent local disk.
 - **Daily Job Logs:** [View Scheduled Job Run Logs](https://github.com/LongChuToa/DefinitelyNotOptiSign/actions)
-- **Last Run Artefact (`last_run.json`):** [View Last Run Artefact](https://github.com/LongChuToa/DefinitelyNotOptiSign/actions/runs/51504222283)
+- **Last Run Artefact (`last_run.json`):** [View Last Run Artefact](https://gist.github.com/LongChuToa/f6d5874b8068ac7a318dc8b7ec62a6cc)
 
 ---
 
