@@ -1,0 +1,43 @@
+name: Daily OptiSigns Scraper Sync
+
+on:
+  schedule:
+    # Chạy tự động mỗi ngày vào 02:00 UTC (09:00 giờ Việt Nam)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  scrape-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t optisigns-daily-job .
+
+      - name: Run daily delta sync container
+        run: |
+          mkdir -p artifacts
+          docker run --rm \
+            -e GEMINI_API_KEY="${GEMINI_API_KEY}" \
+            -e FILE_SEARCH_STORE_NAME="${FILE_SEARCH_STORE_NAME}" \
+            -e MIN_ARTICLES="${MIN_ARTICLES:-35}" \
+            -e GIST_TOKEN="${GIST_TOKEN}" \
+            -e GIST_ID="${GIST_ID}" \
+            -v "${GITHUB_WORKSPACE}/artifacts:/app/artifacts" \
+            optisigns-daily-job
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FILE_SEARCH_STORE_NAME: ${{ secrets.FILE_SEARCH_STORE_NAME }}
+          MIN_ARTICLES: ${{ vars.MIN_ARTICLES }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+
+      - name: Upload last run artefact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optisigns-last-run-report
+          path: artifacts/last_run.json
+          retention-days: 30
