@@ -145,14 +145,14 @@ docker run --rm --env-file .env -v "$(pwd)/artifacts:/app/artifacts" optisigns-d
 
 - **Schedule:** Runs once per day at `02:00 UTC` (`0 2 * * *`).
 - **Stateless Delta Mechanism:** Each uploaded document in the Gemini File Search Store carries `custom_metadata` (`article_id`, `sha256`, `updated_at`). Because state lives directly in the File Search Store, ephemeral cloud containers detect `added`, `updated`, and `skipped` articles accurately across daily runs without requiring persistent local disk.
-- **Daily Job Logs:** [View Scheduled Job Run Logs](<PASTE_YOUR_JOB_LOGS_URL_HERE>)
-- **Last Run Artefact (`last_run.json`):** [View Last Run Artefact](<PASTE_YOUR_LAST_RUN_ARTEFACT_URL_HERE>)
+- **Daily Job Logs:** [View Scheduled Job Run Logs](https://github.com/LongChuToa/DefinitelyNotOptiSign/actions)
+- **Last Run Artefact (`last_run.json`):** [View Last Run Artefact](https://github.com/LongChuToa/DefinitelyNotOptiSign/actions/runs/51504222283)
 
 ---
 
 ## Screenshot of Assistant Answering a Sample Question
 
 **Sample Question:**
-> *"How do I use Trash to restore deleted content in OptiSigns?"*
+> *"How do I add a YouTube video??"*
 
 ![OptiBot answering a sample question](docs/optibot_screenshot.png)
